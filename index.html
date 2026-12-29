@@ -1,1 +1,685 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMIN_KING</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: clamp(18px, 4vw, 40px) clamp(12px, 3vw, 20px) clamp(14px, 3vw, 24px);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(251, 113, 133, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(167, 139, 250, 0.2), transparent 50%),
+        linear-gradient(150deg, #060c1d 0%, #101130 52%, #050a17 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .box {
+      background: linear-gradient(160deg, rgba(14, 27, 56, 0.92), rgba(7, 14, 30, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      padding: clamp(22px, 5vw, 32px) clamp(16px, 4vw, 24px);
+      max-width: 460px;
+      width: 100%;
+      margin: auto;
+      border-radius: 22px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(12px);
+      animation: suFlip 0.9s cubic-bezier(.2, 1.3, .4, 1) both;
+    }
+    .box::before {
+      content: "👑";
+      display: block;
+      font-size: 40px;
+      margin-bottom: 6px;
+      animation: suFloat 3s ease-in-out infinite;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 5vw, 28px);
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb7185, #38bdf8);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    .creator-banner {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 16px;
+      max-width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #e11d48, #0284c7);
+      background-size: 220% auto;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(11px, 3vw, 13px);
+      letter-spacing: clamp(0.8px, 0.3vw, 1.4px);
+      box-shadow: 0 0 22px #7c3aed99;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    .menu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .menu-rgb-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: rgba(9, 17, 36, 0.95);
+      border: 1.5px solid rgba(167, 139, 250, 0.52);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+      animation: suSide 0.55s both, rgbBorderGlowSlow 8s linear infinite;
+    }
+    .menu-rgb-card:nth-child(1) { animation-delay: 0.1s, 0s; }
+    .menu-rgb-card:nth-child(2) { animation-delay: 0.18s, 0s; }
+    .menu-rgb-card:nth-child(3) { animation-delay: 0.26s, 0s; }
+    .menu-rgb-card:nth-child(4) { animation-delay: 0.34s, 0s; }
+    .menu-rgb-card:nth-child(5) { animation-delay: 0.42s, 0s; }
+    .menu-rgb-card:nth-child(6) { animation-delay: 0.5s, 0s; }
+    .menu-rgb-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45px;
+      left: -70px;
+      background: rgba(255, 255, 255, 0.18);
+      transform: skewX(-20deg);
+      animation: suShine 3.8s infinite;
+    }
+    .menu-rgb-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.15);
+      background: rgba(124, 58, 237, 0.22);
+    }
+    .menu-rgb-card:active {
+      transform: scale(0.97);
+    }
+    .menu-rgb-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    .menu-rgb-arrow {
+      font-size: 18px;
+      font-weight: 900;
+      color: #7dd3fc;
+      transition: transform 0.2s ease;
+    }
+    .menu-rgb-card:hover .menu-rgb-arrow {
+      transform: translateX(4px);
+    }
+    footer {
+      padding: 16px 10px 8px;
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(8, 15, 32, 0.95);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+      font-size: clamp(11.5px, 3vw, 13px);
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+      transition: transform 0.2s ease;
+    }
+    .creator-pill:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
+    .creator-rgb-text {
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+
+    /* ===== BOTTOM-RIGHT SPIDER-MAN MASCOT ===== */
+    .spidey-buddy {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 900;
+      width: 84px;
+      height: 84px;
+      cursor: pointer;
+      filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.72));
+      animation: spideyFloat 3s ease-in-out infinite;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .spidey-buddy:hover {
+      transform: scale(1.16) rotate(-5deg);
+      filter: drop-shadow(0 0 28px rgba(248, 113, 113, 0.95)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.85));
+    }
+    @keyframes spideyFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .spidey-aura-ring {
+      transform-origin: 50px 50px;
+      animation: siSpinCCW 5.5s linear infinite;
+    }
+    .spidey-eye-glow {
+      animation: spideyEyePulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes spideyEyePulse {
+      0% { opacity: 0.75; }
+      100% { opacity: 1; }
+    }
+
+    /* ===== ANIMATED WELCOME BANNER MODAL ===== */
+    .spidey-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100001;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(4, 8, 22, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .spidey-banner-card {
+      position: relative;
+      overflow: hidden;
+      width: min(460px, 100%);
+      padding: 32px 24px 26px;
+      text-align: center;
+      border-radius: 26px;
+      background: linear-gradient(150deg, #7f1d1d 0%, #1e1b4b 55%, #091124 100%);
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 50px rgba(239, 68, 68, 0.5), 0 0 30px rgba(56, 189, 248, 0.35);
+      animation: bannerPop 0.5s cubic-bezier(.2, 1.5, .4, 1), rgbBorderGlowSlow 6s linear infinite;
+    }
+    .spidey-banner-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 60px;
+      left: -80px;
+      background: rgba(255, 255, 255, 0.14);
+      transform: skewX(-20deg);
+      animation: suShine 3.2s infinite;
+      pointer-events: none;
+    }
+    .spidey-banner-icon {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      animation: spideyFloat 2.4s ease-in-out infinite;
+    }
+    .spidey-banner-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .spidey-banner-title {
+      margin: 0 0 10px;
+      font-size: clamp(20px, 5vw, 27px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #fde047, #ff6b81, #38bdf8, #a78bfa, #fde047);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 4.5s linear infinite;
+    }
+    .spidey-banner-sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .spidey-banner-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #7c3aed, #38bdf8);
+      background-size: 200% auto;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.4);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      animation: rgbFlowSlow 5s linear infinite;
+    }
+    .spidey-banner-btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+    .spidey-banner-btn:active { transform: scale(0.96); }
+    .spidey-pop {
+      position: fixed;
+      z-index: 100002;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    @keyframes bannerPop {
+      from { opacity: 0; transform: scale(0.45) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes rgbFlowSlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+    @keyframes rgbBorderGlowSlow {
+      0% {
+        border-color: rgba(255, 59, 92, 0.72);
+        box-shadow: 0 0 20px rgba(255, 59, 92, 0.26);
+      }
+      33% {
+        border-color: rgba(46, 196, 182, 0.75);
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+      }
+      66% {
+        border-color: rgba(168, 85, 247, 0.78);
+        box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
+      }
+      100% {
+        border-color: rgba(255, 59, 92, 0.72);
+        box-shadow: 0 0 20px rgba(255, 59, 92, 0.26);
+      }
+    }
+
+    /* Ambient Glow & Floating Dots */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .25;
+      animation: suDrift 14s ease-in-out infinite alternate;
+    }
+    body::before { background: #0ea5e9; top: -25vmax; left: -25vmax; }
+    body::after { background: #db2777; bottom: -25vmax; right: -25vmax; animation-delay: -7s; }
+    .su-dot {
+      position: fixed;
+      z-index: -1;
+      bottom: -10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #bae6fd;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: suRise linear infinite;
+    }
+    @keyframes suDrift { to { transform: translate(12vw, 10vh) scale(1.2); } }
+    @keyframes suRise { to { transform: translateY(-110vh); opacity: 0; } }
+    @keyframes suFlip { from { opacity: 0; transform: perspective(900px) rotateX(-45deg) translateY(36px); } }
+    @keyframes suFloat { 50% { transform: translateY(-7px); } }
+    @keyframes suSide { from { opacity: 0; transform: translateX(-28px); } }
+    @keyframes suShine { 60%, 100% { left: 125%; } }
+
+    /* New Neon Cyber-Portal Intro Animation */
+    #saIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    #saIntro i {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.5%;
+      background: radial-gradient(circle at 50% 50%, #0f172a 0%, #040814 100%);
+      transition: transform .85s cubic-bezier(.77, 0, .18, 1);
+    }
+    #saIntro i:first-child { top: 0; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
+    #saIntro i:nth-child(2) { bottom: 0; border-top: 1px solid rgba(168, 85, 247, 0.25); }
+    .si-mid {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .si-portal {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      animation: siPopIn .7s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+    .si-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #38bdf8;
+      border-right-color: #a855f7;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      animation: siSpinCW 1.8s linear infinite;
+    }
+    .si-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 3px dashed transparent;
+      border-bottom-color: #fb7185;
+      border-left-color: #facc15;
+      animation: siSpinCCW 2.4s linear infinite;
+    }
+    .si-core {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(14, 27, 56, 0.95), rgba(7, 14, 30, 0.98));
+      border: 1.5px solid rgba(125, 211, 252, 0.5);
+      box-shadow: inset 0 0 18px rgba(124, 58, 237, 0.55), 0 0 26px rgba(168, 85, 247, 0.5);
+      animation: siPulse 1.6s ease-in-out infinite alternate;
+    }
+    .si-monogram {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa, #fb7185, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 3.5s linear infinite;
+    }
+    .si-name {
+      font-size: clamp(22px, 6vw, 40px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #e0f2fe, #c4b5fd, #fecdd3, #e0f2fe);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+      animation: siUp .7s .2s both, rgbFlowSlow 5s linear infinite;
+    }
+    .si-sub {
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: siUp .7s .45s both;
+    }
+    .si-bar-wrap {
+      margin-top: 22px;
+      width: min(260px, 72vw);
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .si-line {
+      height: 100%;
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb7185, #fde047);
+      transform-origin: left;
+      animation: siLoad 3s cubic-bezier(.4, 0, .2, 1) both;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+    .si-pct {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #bae6fd;
+    }
+    #saIntro.open i:first-child { transform: translateY(-100%); }
+    #saIntro.open i:nth-child(2) { transform: translateY(100%); }
+    #saIntro.open .si-mid { opacity: 0; transform: scale(1.25); }
+
+    @keyframes siSpinCW { to { transform: rotate(360deg); } }
+    @keyframes siSpinCCW { to { transform: rotate(-360deg); } }
+    @keyframes siPulse { to { transform: scale(1.06); box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.7), 0 0 34px rgba(251, 113, 133, 0.65); } }
+    @keyframes siPopIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+    @keyframes siUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes siLoad { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+      .su-dot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ADMIN CONTROL</h2>
+    <div class="creator-banner">@SHIVANAND ARYAN</div>
+
+    <div class="menu-stack">
+      <a class="menu-rgb-card" href="https://sa7549.github.io/Admin/Test50/">
+        <span class="menu-rgb-title">TEST_50</span>
+        <span class="menu-rgb-arrow">→</span>
+      </a>
+      <a class="menu-rgb-card" href="https://sa7549.github.io/Admin/Planner.in/">
+        <span class="menu-rgb-title">TIME_PLANNER</span>
+        <span class="menu-rgb-arrow">→</span>
+      </a>
+      <a class="menu-rgb-card" href="https://sa7549.github.io/Premium/">
+        <span class="menu-rgb-title">PREMIUM</span>
+        <span class="menu-rgb-arrow">→</span>
+      </a>
+      <a class="menu-rgb-card" href="https://sa7549.github.io/Speedmaster/">
+        <span class="menu-rgb-title">SPEED_TEST</span>
+        <span class="menu-rgb-arrow">→</span>
+      </a>
+      <a class="menu-rgb-card" href="https://sa7549.github.io/Admin/History_Dashboard/">
+        <span class="menu-rgb-title">HISTORY_DASHBOARD</span>
+        <span class="menu-rgb-arrow">→</span>
+      </a>
+      <a class="menu-rgb-card" href="https://sa7549.github.io/Admin/report/">
+        <span class="menu-rgb-title">STUDENT_REPORT</span>
+        <span class="menu-rgb-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM-RIGHT SPIDER-MAN MASCOT ===== -->
+  <div class="spidey-buddy" title="Spider-Man — Click for Welcome Banner" onclick="openSpideyWelcome(event)">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="spideyBg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#dc2626"/>
+          <stop offset="68%" stop-color="#991b1b"/>
+          <stop offset="100%" stop-color="#450a0a"/>
+        </radialGradient>
+        <linearGradient id="spideyRing" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0%" stop-color="#ef4444"/>
+          <stop offset="50%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#f43f5e"/>
+        </linearGradient>
+      </defs>
+      <circle class="spidey-aura-ring" cx="50" cy="50" r="46" stroke="url(#spideyRing)" stroke-width="2.2" stroke-dasharray="10 6" opacity="0.95"/>
+      <circle cx="50" cy="50" r="41" fill="url(#spideyBg)" stroke="#38bdf8" stroke-width="2"/>
+      <g stroke="#1f0505" stroke-width="1.2" opacity="0.55">
+        <line x1="50" y1="10" x2="50" y2="90"/>
+        <line x1="12" y1="50" x2="88" y2="50"/>
+        <line x1="22" y1="22" x2="78" y2="78"/>
+        <line x1="78" y1="22" x2="22" y2="78"/>
+        <ellipse cx="50" cy="50" rx="18" ry="18"/>
+        <ellipse cx="50" cy="50" rx="31" ry="31"/>
+      </g>
+      <path d="M22 80 Q50 68 78 80 A41 41 0 0 1 22 80 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.4"/>
+      <g class="spidey-eye-glow">
+        <path d="M25 46 C27 33, 39 32, 46 43 C42 52, 31 53, 25 46 Z" fill="#ffffff" stroke="#0b0f19" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M75 46 C73 33, 61 32, 54 43 C58 52, 69 53, 75 46 Z" fill="#ffffff" stroke="#0b0f19" stroke-width="3.2" stroke-linejoin="round"/>
+      </g>
+      <circle cx="34" cy="40" r="2.2" fill="#e0f2fe" opacity="0.8"/>
+      <circle cx="66" cy="40" r="2.2" fill="#e0f2fe" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <footer>
+    <div class="creator-pill">
+      <span class="creator-rgb-text">CREATED BY @SHIVANAND ARYAN</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const box = document.createElement("div");
+      box.id = "saIntro";
+      box.innerHTML =
+        '<i></i><i></i>' +
+        '<div class="si-mid">' +
+          '<div class="si-portal">' +
+            '<div class="si-ring-outer"></div>' +
+            '<div class="si-ring-inner"></div>' +
+            '<div class="si-core"><span class="si-monogram">SA</span></div>' +
+          '</div>' +
+          '<div class="si-name">SHIVANAND ARYAN</div>' +
+          '<div class="si-sub">Admin Control</div>' +
+          '<div class="si-bar-wrap"><div class="si-line"></div></div>' +
+          '<div class="si-pct">0%</div>' +
+        '</div>';
+      document.body.appendChild(box);
+      const pct = box.querySelector(".si-pct"), t0 = Date.now();
+      const tick = setInterval(() => {
+        const v = Math.min(100, Math.round((Date.now() - t0) / 30));
+        pct.textContent = v + "%";
+        if (v === 100) clearInterval(tick);
+      }, 50);
+      let done = false;
+      function open() {
+        if (done) return;
+        done = true;
+        box.classList.add("open");
+        setTimeout(() => box.remove(), 900);
+      }
+      setTimeout(open, 3300);
+    })();
+
+    for (let n = 0; n < 18; n++) {
+      const d = document.createElement("span");
+      d.className = "su-dot";
+      d.style.left = Math.random() * 100 + "vw";
+      d.style.animationDuration = 7 + Math.random() * 9 + "s";
+      d.style.animationDelay = -Math.random() * 12 + "s";
+      document.body.appendChild(d);
+    }
+
+    // ===== SPIDER-MAN WELCOME BANNER POPUP =====
+    window.openSpideyWelcome = (e) => {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const cx = e ? e.clientX : window.innerWidth - 60;
+        const cy = e ? e.clientY : window.innerHeight - 60;
+        for (let n = 0; n < 26; n++) {
+          const p = document.createElement("i");
+          p.className = "spidey-pop";
+          p.style.left = cx + "px";
+          p.style.top = cy + "px";
+          p.style.background = ["#ef4444", "#38bdf8", "#fde047", "#ffffff"][n % 4];
+          document.body.appendChild(p);
+          p.animate(
+            [
+              { transform: "none", opacity: 1 },
+              { transform: `translate(${Math.random() * 240 - 120}px, ${Math.random() * 240 - 160}px) rotate(540deg)`, opacity: 0 }
+            ],
+            { duration: 950, easing: "ease-out" }
+          ).onfinish = () => p.remove();
+        }
+      }
+
+      const m = document.createElement("div");
+      m.className = "spidey-modal";
+      m.innerHTML =
+        '<div class="spidey-banner-card" role="dialog" aria-modal="true">' +
+          '<div class="spidey-banner-icon">' +
+            '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><radialGradient id="spideyPopBg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#dc2626"/><stop offset="68%" stop-color="#991b1b"/><stop offset="100%" stop-color="#450a0a"/></radialGradient></defs>' +
+              '<circle class="spidey-aura-ring" cx="50" cy="50" r="46" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="10 6" opacity="0.95"/>' +
+              '<circle cx="50" cy="50" r="41" fill="url(#spideyPopBg)" stroke="#ef4444" stroke-width="2"/>' +
+              '<g stroke="#1f0505" stroke-width="1.2" opacity="0.55"><line x1="50" y1="10" x2="50" y2="90"/><line x1="12" y1="50" x2="88" y2="50"/><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/><ellipse cx="50" cy="50" rx="18" ry="18"/><ellipse cx="50" cy="50" rx="31" ry="31"/></g>' +
+              '<path d="M22 80 Q50 68 78 80 A41 41 0 0 1 22 80 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.4"/>' +
+              '<g class="spidey-eye-glow"><path d="M25 46 C27 33, 39 32, 46 43 C42 52, 31 53, 25 46 Z" fill="#ffffff" stroke="#0b0f19" stroke-width="3.2" stroke-linejoin="round"/><path d="M75 46 C73 33, 61 32, 54 43 C58 52, 69 53, 75 46 Z" fill="#ffffff" stroke="#0b0f19" stroke-width="3.2" stroke-linejoin="round"/></g>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="spidey-banner-badge">ADMIN_KING PORTAL</div>' +
+          '<h3 class="spidey-banner-title">Welcome to Admin Control, All of You!</h3>' +
+          '<p class="spidey-banner-sub">Manage all tools, track progress, and stay consistent with @SHIVANAND ARYAN.</p>' +
+          '<button type="button" class="spidey-banner-btn">Let\'s Go →</button>' +
+        '</div>';
+      m.querySelector(".spidey-banner-btn").onclick = () => m.remove();
+      m.addEventListener("click", (ev) => { if (ev.target === m) m.remove(); });
+      document.body.appendChild(m);
+    };
+  </script>
+</body>
+</html>
